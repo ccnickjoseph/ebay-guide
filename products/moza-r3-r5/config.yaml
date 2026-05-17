@@ -1,0 +1,76 @@
+slug: moza-r3-r5
+displayName: "Moza R3 / R5 Bundle"
+pageTitle: "Moza R3 / R5 Bundle Buying Guide"
+headline: "Moza R3 / R5 Bundle — eBay Buying Guide"
+subtitle: "Current listings, sold-price history, MSRP context, and bidding strategy."
+metaTag: "US eBay only · Bundle = base + wheel + pedals"
+audience: personal
+budgetCurrency: USD
+
+features:
+  showAuctions: true
+  showFeatured: true
+  unitPriceField: null
+
+variants:
+  - key: r3
+    label: "R3 Bundle"
+    shortLabel: "R3"
+    budget: 250
+    manufacturer:
+      url: "https://mozaracing.com/products/r3-racing-bundle-pc"
+      label: "Moza R3 official"
+    ebaySearch:
+      active:
+        - "https://www.ebay.com/sch/i.html?_nkw=moza+r3+bundle&_sacat=0&LH_BIN=1&LH_ItemCondition=3000&_udhi=260&LH_PrefLoc=1&_sop=15"
+      sold:
+        - "https://www.ebay.com/sch/i.html?_nkw=moza+r3+bundle&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1&_sop=13"
+    selectionGuidance: |
+      Must be a complete R3 bundle (base + wheel + pedals). Exclude parts-only, clutch-only,
+      pedal-kit-only, untested, "missing cables". Prefer US sellers with >=90% feedback and
+      >=10 sales. Hard cap on shipping: $80. Skip new-account zero-feedback listings.
+      Skip local-pickup-only listings unless they're regional to the user.
+
+  - key: r5
+    label: "R5 Bundle"
+    shortLabel: "R5"
+    budget: 330
+    manufacturer:
+      url: "https://us.mozaracing.com/products/r5-racing-bundle"
+      label: "Moza R5 official"
+    ebaySearch:
+      active:
+        - "https://www.ebay.com/sch/i.html?_nkw=moza+r5+bundle&_sacat=0&LH_PrefLoc=1&_sop=15"
+      sold:
+        - "https://www.ebay.com/sch/i.html?_nkw=moza+r5+bundle&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1&_sop=13"
+    selectionGuidance: |
+      Must be a complete R5 bundle (base + wheel + pedals). Exclude parts-only, base-only,
+      wheel-only, untested. Prefer US sellers with >=90% feedback and >=10 sales.
+      Hard cap on shipping: $80. Auctions are in scope — flag the highest-quality one as
+      "featured" if it's a credible seller with reasonable shipping.
+
+redFlags:
+  seller:
+    - "Account &lt; 12 months old with under 25 feedback"
+    - "0% positive feedback with (0) or (1) count"
+    - "No returns + low feedback combo"
+    - "Item description shorter than 2 sentences"
+  listing:
+    - "Shipping over $50 on a $200–$300 item"
+    - "\"Parts only\" / \"Untested\" / \"Missing cables\""
+    - "Local pickup only (unless you're regional)"
+    - "No photos or stock photos only"
+
+usefulLinks:
+  - url: "https://www.ebay.com/sch/i.html?_nkw=moza+r3+bundle&_sacat=0&LH_BIN=1&LH_ItemCondition=3000&_udhi=260&LH_PrefLoc=1&_sop=15"
+    label: "R3 bundles, used, under $260, sorted by price + shipping"
+  - url: "https://www.ebay.com/sch/i.html?_nkw=moza+r3+bundle&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1&_sop=13"
+    label: "R3 bundles, sold listings (last 90 days)"
+  - url: "https://www.ebay.com/sch/i.html?_nkw=moza+r5+bundle&_sacat=0&LH_PrefLoc=1&_sop=15"
+    label: "R5 bundles, all active listings, sorted by price + shipping"
+  - url: "https://www.ebay.com/sch/i.html?_nkw=moza+r5+bundle&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1&_sop=13"
+    label: "R5 bundles, sold listings (last 90 days)"
+  - url: "https://mozaracing.com/products/r3-racing-bundle-pc"
+    label: "Moza R3 official — $299 new"
+  - url: "https://us.mozaracing.com/products/r5-racing-bundle"
+    label: "Moza R5 official — $399 sale ($599 MSRP)"

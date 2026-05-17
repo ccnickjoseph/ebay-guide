@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ product.pageTitle }} — eBay Market Snapshot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --border: #2a3340;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --accent: #00d4aa;
+    --accent-2: #4cc9f0;
+    --warn: #f5a623;
+    --bad: #ff5c5c;
+    --good: #00d4aa;
+    --purple: #b794f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  h2 { font-size: 24px; margin: 48px 0 20px; border-left: 3px solid var(--accent); padding-left: 14px; }
+  h3 { font-size: 17px; margin: 24px 0 12px; color: var(--text); }
+  h4 { font-size: 14px; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+  /* Hero verdict */
+  .verdict {
+    background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(76,201,240,0.04));
+    border: 1px solid rgba(0,212,170,0.3);
+    border-left: 4px solid var(--accent);
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+  }
+  .verdict-title { font-weight: 600; margin-bottom: 8px; font-size: 16px; color: var(--accent); }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .pill.good { background: rgba(0, 212, 170, 0.15); color: var(--good); }
+  .pill.warn { background: rgba(245, 166, 35, 0.15); color: var(--warn); }
+  .pill.bad { background: rgba(255, 92, 92, 0.15); color: var(--bad); }
+  .pill.neutral { background: rgba(139, 152, 165, 0.15); color: var(--muted); }
+  .pill.purple { background: rgba(183, 148, 246, 0.15); color: var(--purple); }
+
+  /* Cards & grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card-highlight {
+    background: linear-gradient(180deg, rgba(0,212,170,0.05), transparent);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 0 1px rgba(0,212,170,0.1), 0 8px 24px rgba(0,212,170,0.05);
+  }
+  .card-warn { border-color: var(--warn); }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .stat {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Value bars */
+  .value-bar-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 90px;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .value-bar-row:last-child { border-bottom: none; }
+  .value-bar-label { font-size: 13px; color: var(--text); }
+  .value-bar-track {
+    background: var(--panel-2);
+    border-radius: 6px;
+    height: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .value-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0e1116;
+  }
+  .value-bar-amount { text-align: right; font-weight: 600; font-size: 14px; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--panel-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--accent); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .price { font-weight: 600; }
+  .price.over { color: var(--bad); }
+  .price.under { color: var(--good); }
+  .price.close { color: var(--warn); }
+
+  /* Recommended listing CTA */
+  .listing-rec {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s;
+  }
+  .listing-rec:hover { border-color: var(--muted); }
+  .listing-rec.featured {
+    background: linear-gradient(180deg, rgba(0,212,170,0.06), rgba(0,212,170,0.01));
+    border-color: var(--accent);
+  }
+  .listing-rec.warn {
+    background: linear-gradient(180deg, rgba(245,166,35,0.04), transparent);
+    border-color: rgba(245,166,35,0.4);
+  }
+  .listing-rec.skip {
+    opacity: 0.55;
+    border-style: dashed;
+  }
+  .listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .listing-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .listing-title a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .listing-title a:hover { text-decoration: underline; }
+  .listing-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .listing-prices {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .listing-price-block {
+    background: var(--panel-2);
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .listing-price-block .pl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .listing-price-block .pv { font-size: 16px; font-weight: 600; margin-top: 2px; }
+  .cta-button {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--accent);
+    color: #0e1116;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 8px;
+  }
+  .cta-button:hover { background: #00b894; }
+  .cta-button.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .cta-button.warn {
+    background: var(--warn);
+    color: #0e1116;
+  }
+
+  /* Chart container */
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .chart-wrap { height: 280px; position: relative; }
+  .chart-wrap-tall { height: 360px; position: relative; }
+
+  /* Bid math callout */
+  .bid-math {
+    background: linear-gradient(135deg, rgba(76,201,240,0.06), rgba(183,148,246,0.04));
+    border: 1px solid rgba(76,201,240,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .bid-math h3 { margin-top: 0; color: var(--accent-2); }
+
+  /* Strategy */
+  .strategy {
+    background: linear-gradient(180deg, rgba(0,212,170,0.04), rgba(0,212,170,0.01));
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+  .strategy h3 { margin-top: 0; }
+  ul.clean { padding-left: 20px; margin: 8px 0; }
+  ul.clean li { margin-bottom: 8px; }
+
+  /* Definitions box */
+  .def-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media (max-width: 700px) { .def-box { grid-template-columns: 1fr; } }
+  .def {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .def-term { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+  .def-formula {
+    background: var(--panel-2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--accent-2);
+    margin: 8px 0;
+  }
+
+  /* Sparkline / gauge */
+  .gauge {
+    background: var(--panel-2);
+    height: 12px;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .gauge-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--good), var(--accent-2));
+  }
+  .gauge-fill.warn { background: linear-gradient(90deg, var(--warn), var(--bad)); }
+
+  .small { font-size: 12px; color: var(--muted); }
+  .scroll-x { overflow-x: auto; }
+  .seller-warn { color: var(--bad); font-weight: 500; }
+  .seller-good { color: var(--good); font-weight: 500; }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>{{ product.headline }}</h1>
+    <div class="subtitle">{{ product.subtitle }}</div>
+    <div class="meta">Researched {{ sold_stats.researchDate }}{% if product.metaTag %} · {{ product.metaTag }}{% endif %}</div>
+  </header>
+
+  <div class="verdict">
+    <div class="verdict-title">TL;DR — {{ sold_stats.tldrTitle }}</div>
+    {{ sold_stats.tldr | safe }}
+  </div>
+
+{%- if product.features.showAuctions %}
+  <!-- ==================== KEY TERMS ==================== -->
+  <h2>Key Terms — Fair Bid vs. Max Bid Cap</h2>
+  <p class="small">These two numbers answer different questions. Don't confuse them.</p>
+  <div class="def-box">
+    <div class="def">
+      <div class="def-term">Fair Bid (what it's worth)</div>
+      <p style="margin-top: 4px;">The all-in price that lines up with what comparable items actually sold for in the past 90 days. This is the market's verdict on value, not your budget.</p>
+      <div class="def-formula">Fair Bid = Median sold price (item + shipping) for same condition</div>
+      <div class="small">If you pay the fair bid, you got market rate. Below = good deal. Above = overpaid.</div>
+    </div>
+    <div class="def">
+      <div class="def-term">Max Bid Cap (what you can spend)</div>
+      <p style="margin-top: 4px;">The highest you can bid on the item alone (not including shipping) before your total cost exceeds your budget. Plug this into eBay's proxy bidder.</p>
+      <div class="def-formula">Max Bid Cap = Your budget − shipping cost</div>
+      <div class="small">If fair bid &gt; max cap, walk away. If fair bid &lt; max cap, bid up to max cap.</div>
+    </div>
+  </div>
+{%- endif %}
+
+  <!-- ==================== PRICE LANDSCAPE ==================== -->
+  <h2>The Price Landscape</h2>
+  <p class="small">MSRP, current manufacturer sale, market sold-median, and your budget — for {% if product.variants|length > 1 %}all bundles{% else %}this product{% endif %}.</p>
+
+  <div class="grid-2">
+{%- for variant in product.variants %}
+{%- set vstats = sold_stats.variants[variant.key] %}
+{%- set vman = manufacturer.variants[variant.key] if manufacturer and manufacturer.variants else None %}
+    <div class="card">
+      <h3 style="margin-top: 0;">{{ variant.label }}</h3>
+{%- if vman %}
+      <div class="value-bar-row">
+        <div class="value-bar-label">{{ vman.msrpLabel or 'MSRP' }}</div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: {{ vstats.msrpPct }}%; background: #4a5568;">{{ vstats.msrpPct }}%</div></div>
+        <div class="value-bar-amount">${{ vman.msrp }}</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label">{{ vman.saleLabel or 'Manufacturer Sale' }}</div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: {{ vstats.salePct }}%; background: var(--purple);">{{ vstats.salePct }}%</div></div>
+        <div class="value-bar-amount">${{ vman.sale }}</div>
+      </div>
+{%- endif %}
+      <div class="value-bar-row">
+        <div class="value-bar-label">Market Median<br><span class="small">(used, all-in)</span></div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: {{ vstats.allInMedianPct }}%; background: var(--accent-2);">{{ vstats.allInMedianPct }}%</div></div>
+        <div class="value-bar-amount">${{ vstats.allInMedian }}</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label"><strong>Your Budget</strong></div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: {{ vstats.budgetPct }}%; background: var(--{{ 'accent' if vstats.budgetVerdict == 'good' else 'warn' }});">{{ vstats.budgetPct }}%</div></div>
+        <div class="value-bar-amount" style="color: var(--{{ 'accent' if vstats.budgetVerdict == 'good' else 'warn' }});">${{ variant.budget }}</div>
+      </div>
+      <div class="small" style="margin-top: 8px;">{{ vstats.budgetVerdictText | safe }}</div>
+    </div>
+{%- endfor %}
+  </div>
+
+{%- for variant in product.variants %}
+{%- set vstats = sold_stats.variants[variant.key] %}
+{%- set vactive = active_listings.variants[variant.key] if active_listings and active_listings.variants else [] %}
+{%- set vfeatured = featured_listings.variants[variant.key] if (product.features.showFeatured and featured_listings and featured_listings.variants) else None %}
+
+{%- set vshort = variant.shortLabel or variant.label %}
+  <!-- ==================== {{ variant.key | upper }} DEEP DIVE ==================== -->
+  <h2>{{ vshort }} — Sold Price Analysis</h2>
+
+  <div class="stats">
+{%- for s in vstats.stats %}
+    <div class="stat"{% if s.highlight %} style="border-color: var(--{{ 'accent' if s.highlight == 'good' else 'warn' }});"{% endif %}><div class="stat-label"{% if s.highlight %} style="color: var(--{{ 'accent' if s.highlight == 'good' else 'warn' }});"{% endif %}>{{ s.label }}</div><div class="stat-value"{% if s.highlight %} style="color: var(--{{ 'accent' if s.highlight == 'good' else 'warn' }});"{% endif %}>{{ s.value }}</div><div class="stat-sub">{{ s.sub }}</div></div>
+{%- endfor %}
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <h4>{{ vshort }} Sold Price Distribution (All-In)</h4>
+      <div class="chart-wrap"><canvas id="{{ variant.key }}Distribution"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>{{ vshort }} Sold Prices — Timeline</h4>
+      <div class="chart-wrap"><canvas id="{{ variant.key }}Timeline"></canvas></div>
+    </div>
+  </div>
+
+{%- if vfeatured %}
+  <!-- {{ variant.key | upper }} Featured Listing -->
+  <h3 style="margin-top: 40px;">{{ vshort }} — Featured Active Listing</h3>
+
+{%- if vfeatured.status == 'ended' %}
+  <div class="listing-rec warn">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title">{{ vfeatured.title }}</h3>
+        <div class="listing-meta">This listing ended on {{ vfeatured.endedOn or vfeatured.lastVerified }} — see fresh listings below.</div>
+      </div>
+      <span class="pill warn">Ended</span>
+    </div>
+  </div>
+{%- else %}
+  <div class="listing-rec featured">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title"><a href="{{ vfeatured.url }}" target="_blank">{{ vfeatured.title }}</a></h3>
+        <div class="listing-meta">{{ vfeatured.auctionMeta }} · Seller: <span class="{{ vfeatured.sellerClass }}">{{ vfeatured.sellerName }} — {{ vfeatured.sellerFeedbackPct }}% positive ({{ vfeatured.sellerFeedbackCount }})</span></div>
+      </div>
+      <span class="pill {{ vfeatured.pill.class }}">{{ vfeatured.pill.text }}</span>
+    </div>
+
+    <div class="listing-prices">
+{%- for p in vfeatured.prices %}
+      <div class="listing-price-block"><div class="pl">{{ p.label }}</div><div class="pv"{% if p.class %} style="color: var(--{{ p.class }});"{% endif %}>{{ p.value }}</div></div>
+{%- endfor %}
+    </div>
+
+    <p>{{ vfeatured.description | safe }}</p>
+
+    <a href="{{ vfeatured.url }}" target="_blank" class="cta-button{% if vfeatured.cta.class %} {{ vfeatured.cta.class }}{% endif %}">{{ vfeatured.cta.label }}</a>
+  </div>
+
+{%- if vfeatured.bidMath %}
+  <div class="bid-math">
+    <h3>{{ vfeatured.bidMath.title }}</h3>
+    <p style="margin-top: 8px;">{{ vfeatured.bidMath.intro }}</p>
+    <ul class="clean">
+{%- for b in vfeatured.bidMath.bullets %}
+      <li>{{ b | safe }}</li>
+{%- endfor %}
+    </ul>
+    <p>{{ vfeatured.bidMath.conflict | safe }}</p>
+    <p>{{ vfeatured.bidMath.action | safe }}</p>
+  </div>
+{%- endif %}
+{%- endif %}
+{%- elif vactive %}
+  <!-- {{ variant.key | upper }} Active Listings -->
+  <h3 style="margin-top: 40px;">{{ vshort }} — Active Listings Tonight</h3>
+
+{%- for L in vactive %}
+  <div class="listing-rec{% if L.cardClass %} {{ L.cardClass }}{% endif %}">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title"><a href="{{ L.url }}" target="_blank">{{ L.title }}</a></h3>
+        <div class="listing-meta">{{ L.condition }} · Seller: <span class="{{ L.sellerClass }}">{{ L.sellerName }} — {% if L.sellerFeedbackPct is not none %}{{ L.sellerFeedbackPct }}% positive ({{ L.sellerFeedbackCount }}){% else %}{{ L.sellerFeedbackCount }}{% endif %}</span>{% if L.sellerExtra %} · {{ L.sellerExtra }}{% endif %}</div>
+      </div>
+      <span class="pill {{ L.pill.class }}">{{ L.pill.text }}</span>
+    </div>
+    <div class="listing-prices">
+{%- for p in L.prices %}
+      <div class="listing-price-block"><div class="pl">{{ p.label }}</div><div class="pv"{% if p.class %} style="color: var(--{{ p.class }});"{% endif %}>{{ p.value }}</div></div>
+{%- endfor %}
+    </div>
+    <p style="margin: 8px 0;"><strong>Verdict:</strong> {{ L.verdict | safe }}</p>
+{%- if L.cta %}
+    <a href="{{ L.url }}" target="_blank" class="cta-button{% if L.cta.class %} {{ L.cta.class }}{% endif %}">{{ L.cta.label }}</a>
+{%- endif %}
+  </div>
+{%- endfor %}
+{%- endif %}
+{%- endfor %}
+
+{%- if product.features.showAuctions %}
+{%- for variant in product.variants %}
+{%- set vstats = sold_stats.variants[variant.key] %}
+{%- set vshort = variant.shortLabel or variant.label %}
+  <h2>{{ vshort }} Bidding Targets — By Condition</h2>
+  <div class="scroll-x">
+  <table>
+    <thead>
+      <tr>
+        <th>Condition</th>
+        <th>Fair Bid (Item)</th>
+        <th>Fair Bid (All-In)</th>
+        <th>Walk-Away (All-In)</th>
+        <th>% Hits Under Budget</th>
+      </tr>
+    </thead>
+    <tbody>
+{%- for row in vstats.biddingTargets %}
+      <tr>
+        <td>{{ row.condition }}</td>
+        <td>{{ row.fairBidItem }}</td>
+        <td{% if row.fairBidAllInClass %} class="price {{ row.fairBidAllInClass }}"{% endif %}>{{ row.fairBidAllIn }}</td>
+        <td{% if row.walkAwayClass %} class="price {{ row.walkAwayClass }}"{% endif %}>{{ row.walkAway }}</td>
+        <td>{{ row.hitRate }}</td>
+      </tr>
+{%- endfor %}
+    </tbody>
+  </table>
+  </div>
+{%- endfor %}
+{%- endif %}
+
+  <!-- ==================== STRATEGY ==================== -->
+  <h2>Buying Strategy</h2>
+  <div class="strategy">
+{%- for variant in product.variants %}
+{%- set vstats = sold_stats.variants[variant.key] %}
+    <h3{% if not loop.first %} style="margin-top: 24px;"{% endif %}>{{ vstats.strategyTitle }}</h3>
+    <ul class="clean">
+{%- for item in vstats.strategy %}
+      <li>{{ item | safe }}</li>
+{%- endfor %}
+    </ul>
+{%- endfor %}
+  </div>
+
+  <!-- ==================== RED FLAGS ==================== -->
+  <h2>Red Flags Checklist</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-top: 0;">Seller Red Flags</h4>
+      <ul class="clean">
+{%- for item in product.redFlags.seller %}
+        <li>{{ item | safe }}</li>
+{%- endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Listing Red Flags</h4>
+      <ul class="clean">
+{%- for item in product.redFlags.listing %}
+        <li>{{ item | safe }}</li>
+{%- endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== LINKS ==================== -->
+  <h2>Useful Search Links</h2>
+  <div class="card">
+    <ul class="clean" style="margin: 0;">
+{%- for link in product.usefulLinks %}
+      <li><a href="{{ link.url }}" target="_blank">{{ link.label }}</a></li>
+{%- endfor %}
+    </ul>
+  </div>
+
+  <footer>
+    {{ sold_stats.footer | safe }}
+  </footer>
+</div>
+
+<script>
+  Chart.defaults.color = '#8b98a5';
+  Chart.defaults.borderColor = '#2a3340';
+  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+{% for variant in product.variants %}
+{%- set vstats = sold_stats.variants[variant.key] %}
+
+  // ===== {{ variant.key | upper }} Distribution =====
+  const {{ variant.key }}DistCtx = document.getElementById('{{ variant.key }}Distribution').getContext('2d');
+  new Chart({{ variant.key }}DistCtx, {
+    type: 'bar',
+    data: {
+      labels: {{ vstats.distribution.labels | tojson }},
+      datasets: [{
+        label: 'Sold count',
+        data: {{ vstats.distribution.data | tojson }},
+        backgroundColor: {{ vstats.distribution.colors | tojson }},
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1c232c'{% if loop.first %}, borderColor: '#2a3340', borderWidth: 1{% endif %} }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#8b98a5' } },
+        y: { beginAtZero: true, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5', stepSize: {{ 2 if loop.first else 1 }} } }
+      }
+    }
+  });
+
+  // ===== {{ variant.key | upper }} Timeline =====
+  const {{ variant.key }}TimelineCtx = document.getElementById('{{ variant.key }}Timeline').getContext('2d');
+  new Chart({{ variant.key }}TimelineCtx, {
+    type: 'scatter',
+    data: {
+      datasets: [
+{%- if vstats.timeline.used %}
+        {
+          label: 'Used',
+          data: {{ vstats.timeline.used | tojson }},
+          backgroundColor: '#00d4aa', pointRadius: 6
+        },
+{%- endif %}
+{%- if vstats.timeline.openBox %}
+        {
+          label: 'Open Box',
+          data: {{ vstats.timeline.openBox | tojson }},
+          backgroundColor: '#4cc9f0', pointRadius: 6
+        },
+{%- endif %}
+{%- if vstats.timeline.brandNew %}
+        {
+          label: 'Brand New',
+          data: {{ vstats.timeline.brandNew | tojson }},
+          backgroundColor: '#b794f6', pointRadius: 6
+        },
+{%- endif %}
+{%- if vstats.timeline.budgetLine %}
+        {
+          label: '{{ vstats.timeline.budgetLine.label }}',
+          type: 'line',
+          data: [{x: '{{ vstats.timeline.budgetLine.from }}', y: {{ vstats.timeline.budgetLine.y }}}, {x: '{{ vstats.timeline.budgetLine.to }}', y: {{ vstats.timeline.budgetLine.y }}}],
+          borderColor: '#f5a623', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 2
+        }{% if vstats.timeline.extraLines %},{% endif %}
+{%- endif %}
+{%- for el in (vstats.timeline.extraLines or []) %}
+        {
+          label: '{{ el.label }}',
+          type: 'line',
+          data: [{x: '{{ el.from }}', y: {{ el.y }}}, {x: '{{ el.to }}', y: {{ el.y }}}],
+          borderColor: '{{ el.color }}', borderDash: {{ el.dash | tojson }}, pointRadius: 0, fill: false, borderWidth: 2
+        }{% if not loop.last %},{% endif %}
+{%- endfor %}
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#e6edf3', font: {size: 11} } },
+        tooltip: { backgroundColor: '#1c232c', callbacks: { label: (c) => `${c.dataset.label}: $${c.parsed.y}` } }
+      },
+      scales: {
+        x: { type: 'time', time: { unit: 'month' }, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5' } },
+        y: { beginAtZero: false, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5', callback: (v) => '$' + v } }
+      }
+    }
+  });
+{% endfor %}
+</script>
+</body>
+</html>

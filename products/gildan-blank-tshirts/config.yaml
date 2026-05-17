@@ -1,0 +1,54 @@
+slug: gildan-blank-tshirts
+displayName: "Gildan Blank T-Shirts (Bulk Packs)"
+pageTitle: "Gildan Blank T-Shirts (Bulk Packs) — eBay Buying Guide"
+headline: "Gildan Blank T-Shirts (Bulk Packs) — eBay Buying Guide"
+subtitle: "Current listings, sold-price history, and bidding strategy."
+metaTag: "US eBay only"
+audience: personal
+budgetCurrency: USD
+
+features:
+  showAuctions: true
+  showFeatured: true
+  unitPriceField: null
+
+variants:
+  - key: 6pack
+    label: "6pack"
+    budget: 0
+    manufacturer:
+      url: ""
+      label: ""
+    ebaySearch:
+      active:
+        - ""
+      sold:
+        - ""
+    selectionGuidance: |
+      TODO: describe what to include / exclude in plain English.
+  - key: 12pack
+    label: "12pack"
+    budget: 0
+    manufacturer:
+      url: ""
+      label: ""
+    ebaySearch:
+      active:
+        - ""
+      sold:
+        - ""
+    selectionGuidance: |
+      TODO: describe what to include / exclude in plain English.
+
+redFlags:
+  seller:
+    - "Account < 12 months old with under 25 feedback"
+    - "0% positive feedback with (0) or (1) count"
+    - "No returns + low feedback combo"
+  listing:
+    - "Shipping over $50 on a low-value item"
+    - "\"Parts only\" / \"Untested\" / \"Missing parts\""
+    - "Local pickup only (unless you're regional)"
+    - "No photos or stock photos only"
+
+usefulLinks: []

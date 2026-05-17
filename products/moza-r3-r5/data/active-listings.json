@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "r3": [
+      {
+        "url": "https://www.ebay.com/itm/406931119170",
+        "title": "R3 Racing Simulator 4PCS Wheel &amp; Pedals Bundle (Open Box) →",
+        "condition": "Open Box",
+        "sellerName": "haytilab",
+        "sellerFeedbackPct": 99.8,
+        "sellerFeedbackCount": "647 feedback",
+        "sellerClass": "seller-good",
+        "sellerExtra": "Free shipping · Free returns",
+        "pill": {"text": "Stretch Buy", "class": "warn"},
+        "cardClass": "warn",
+        "prices": [
+          {"label": "Item Price", "value": "$269.99"},
+          {"label": "Shipping", "value": "Free"},
+          {"label": "All-In", "value": "$269.99", "class": "warn"},
+          {"label": "Fair Bid", "value": "$220"},
+          {"label": "vs. Your Budget", "value": "+$20", "class": "warn"}
+        ],
+        "verdict": "$20 over budget. It's a Buy It Now, so no bidding leverage. Pricing sits at \"open box premium\" — above market median ($220) but below brand-new ($260). Free returns lowers risk. Wait if you can; reasonable as a stretch buy if you're impatient.",
+        "cta": {"label": "View on eBay →", "class": "secondary"}
+      },
+      {
+        "url": "https://www.ebay.com/itm/197812702312",
+        "title": "R3 Direct Drive Sim Racing Bundle, Brand New →",
+        "condition": "Brand New",
+        "sellerName": "best_buy",
+        "sellerFeedbackPct": 98.7,
+        "sellerFeedbackCount": "963.8K, 112 sold",
+        "sellerClass": "seller-good",
+        "sellerExtra": "Free shipping",
+        "pill": {"text": "Stretch Buy", "class": "warn"},
+        "cardClass": "warn",
+        "prices": [
+          {"label": "Item Price", "value": "$279.99"},
+          {"label": "Shipping", "value": "Free"},
+          {"label": "All-In", "value": "$279.99", "class": "warn"},
+          {"label": "Fair Bid (new)", "value": "$260"},
+          {"label": "vs. Your Budget", "value": "+$30", "class": "warn"}
+        ],
+        "verdict": "$30 over budget but it's the safest new option — Best Buy via eBay with warranty, 112 already sold. Note: Moza direct sells the same bundle for $299 with full warranty, so this is genuinely cheap for new. Skip only if patient.",
+        "cta": {"label": "View on eBay →", "class": "secondary"}
+      },
+      {
+        "url": "https://www.ebay.com/itm/336581162174",
+        "title": "R3 Wheel w/ Pedals, Used →",
+        "condition": "Used",
+        "sellerName": "ant_762932",
+        "sellerFeedbackPct": null,
+        "sellerFeedbackCount": "0 feedback, joined Feb 2026",
+        "sellerClass": "seller-warn",
+        "sellerExtra": "Local pickup only (not your area)",
+        "pill": {"text": "Skip", "class": "bad"},
+        "cardClass": "skip",
+        "prices": [
+          {"label": "Asking", "value": "$200 OBO"},
+          {"label": "Shipping", "value": "Pickup only"},
+          {"label": "All-In", "value": "N/A"}
+        ],
+        "verdict": "New account, zero feedback, local pickup only. Too much risk even at the low price.",
+        "cta": null
+      }
+    ],
+    "r5": []
+  }
+}

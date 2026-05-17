@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "r3": null,
+    "r5": {
+      "url": "https://www.ebay.com/itm/267667642148",
+      "title": "MOZA R5 Direct Drive Bundle w/ Upgraded Brake Kit →",
+      "status": "live",
+      "lastVerified": "2026-05-16",
+      "format": "auction",
+      "auctionMeta": "Auction · 19 bids · Ends Sun May 17, 10:46 AM CT (~21h left)",
+      "sellerName": "eaglengraver",
+      "sellerFeedbackPct": 100,
+      "sellerFeedbackCount": "787 fb, since 1998",
+      "sellerClass": "seller-good",
+      "pill": {"text": "Best R5 Option", "class": "good"},
+      "prices": [
+        {"label": "Current Bid", "value": "$242.50"},
+        {"label": "Shipping", "value": "$60.20"},
+        {"label": "Current All-In", "value": "$302.70", "class": "good"},
+        {"label": "Fair Bid (item)", "value": "$285", "class": "accent-2"},
+        {"label": "Max Bid Cap (item)", "value": "$269.80", "class": "warn"}
+      ],
+      "description": "Bundle includes the R5 base (5.5 Nm), ES wheel, SR-P Lite pedals, <strong>plus the Performance Brake Kit upgrade</strong> (~$70 standalone value). Used condition. No returns. Shipping from Roanoke, TX.",
+      "cta": {"label": "Bid on eBay →", "class": ""},
+      "bidMath": {
+        "title": "💡 What to actually bid on this auction",
+        "intro": "Two numbers, two questions:",
+        "bullets": [
+          "<strong>Fair Bid for the item alone = $285.</strong> The R5 used median all-in is $345; subtract the $60 shipping to get $285. Anything at or below $285 on the item means you're paying at-or-under market.",
+          "<strong>Max Bid Cap = $269.80.</strong> Your $330 budget minus $60.20 shipping. This is the absolute ceiling you can bid before going over."
+        ],
+        "conflict": "<strong>The conflict:</strong> Fair Bid ($285) is <em>higher</em> than Max Bid Cap ($269.80). Translation: at your $330 budget, you'd be paying ~$15 <em>below</em> market median if you win. That's the deal.",
+        "action": "<strong>Action:</strong> Set eBay's proxy bid to <strong>$269</strong> and walk away. If the auction closes above $269 + $60 shipping = $329, the market spoke and you wait for the next one. Don't manually re-bid — that's how people overpay."
+      }
+    }
+  }
+}

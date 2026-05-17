@@ -1,0 +1,108 @@
+{
+  "researchDate": "May 16, 2026",
+  "snapshotDate": "May 16, 2026",
+  "tldrTitle": "Your budgets are realistic, just patient.",
+  "tldr": "Sold data shows R3 bundles regularly close <strong>under $250 all-in</strong> and R5 bundles regularly close <strong>at or just under $330 all-in</strong>. The market is volatile week-to-week. <strong>One strong R5 auction live tonight</strong>; for R3, the right listing isn't on the board today — set saved searches and wait 2-7 days.",
+  "footer": "Snapshot taken May 16, 2026. eBay inventory shifts daily — re-run the saved searches above before pulling the trigger. Sold-price data is what real buyers paid; that's the only price worth comparing against.",
+  "variants": {
+    "r3": {
+      "stats": [
+        {"label": "Used Median", "value": "$220", "sub": "item only"},
+        {"label": "Used Range", "value": "$170–$315", "sub": "item only"},
+        {"label": "All-In Median", "value": "$240", "sub": "item + shipping"},
+        {"label": "Open Box Median", "value": "$220", "sub": "all-in"},
+        {"label": "Brand New Median", "value": "$260", "sub": "all-in"},
+        {"label": "Hit Rate Under $250", "value": "55%", "sub": "last 90 days", "highlight": "good"}
+      ],
+      "allInMedian": 240,
+      "allInMedianPct": 71,
+      "budgetPct": 74,
+      "budgetVerdict": "good",
+      "budgetVerdictText": "✅ Your budget sits <strong>above</strong> the used-market median — achievable.",
+      "msrpPct": 100,
+      "salePct": 88,
+      "distribution": {
+        "labels": ["$170-199", "$200-219", "$220-239", "$240-259", "$260-279", "$280+"],
+        "data": [4, 6, 7, 5, 4, 5],
+        "colors": ["#00d4aa", "#00d4aa", "#00d4aa", "#00d4aa", "#f5a623", "#ff5c5c"]
+      },
+      "timeline": {
+        "used": [
+          {"x": "2026-02-18", "y": 225}, {"x": "2026-02-19", "y": 215}, {"x": "2026-02-19", "y": 207}, {"x": "2026-02-19", "y": 211}, {"x": "2026-02-21", "y": 220}, {"x": "2026-02-21", "y": 239},
+          {"x": "2026-02-26", "y": 280}, {"x": "2026-03-06", "y": 230}, {"x": "2026-03-30", "y": 207},
+          {"x": "2026-04-04", "y": 260}, {"x": "2026-04-06", "y": 240}, {"x": "2026-04-16", "y": 267}, {"x": "2026-04-24", "y": 230},
+          {"x": "2026-05-03", "y": 254}, {"x": "2026-05-06", "y": 229}, {"x": "2026-05-15", "y": 254}
+        ],
+        "openBox": [
+          {"x": "2026-02-22", "y": 224}, {"x": "2026-03-02", "y": 255}, {"x": "2026-03-23", "y": 210},
+          {"x": "2026-04-02", "y": 203}, {"x": "2026-04-05", "y": 260}, {"x": "2026-04-24", "y": 220}, {"x": "2026-04-25", "y": 263}
+        ],
+        "brandNew": [
+          {"x": "2026-04-27", "y": 250}, {"x": "2026-05-03", "y": 290}, {"x": "2026-05-12", "y": 250}, {"x": "2026-05-15", "y": 280}, {"x": "2026-05-15", "y": 284}
+        ],
+        "budgetLine": {"y": 250, "label": "Your Budget", "from": "2026-02-15", "to": "2026-05-16"}
+      },
+      "biddingTargets": [
+        {"condition": "Used",      "fairBidItem": "$200–$215", "fairBidAllIn": "$220–$240", "fairBidAllInClass": "under", "walkAway": "$250",  "walkAwayClass": "close", "hitRate": "~65%"},
+        {"condition": "Open Box",  "fairBidItem": "$195–$220", "fairBidAllIn": "$210–$240", "fairBidAllInClass": "under", "walkAway": "$255",  "walkAwayClass": "close", "hitRate": "~50%"},
+        {"condition": "Brand New", "fairBidItem": "$245–$260", "fairBidAllIn": "$260–$280", "fairBidAllInClass": "close", "walkAway": "$280",  "walkAwayClass": "",      "hitRate": "~25%"}
+      ],
+      "strategyTitle": "For the R3 (Budget: $250)",
+      "strategy": [
+        "<strong>Don't buy tonight.</strong> Nothing under $250 from a trustworthy seller is live right now.",
+        "<strong>Set an eBay saved search</strong> with these filters: <em>moza r3 bundle, US only, Buy It Now + Auction, max $260, Used / Open Box</em>. Turn on email + push alerts.",
+        "<strong>Hunt auctions.</strong> Sold data shows R3 auctions often close $200–$220 + shipping. Watch listings with 0–2 bids and 1–2 days left.",
+        "<strong>Use Best Offer aggressively.</strong> Sellers in the sold history accepted offers $30–$60 below ask routinely. Offer $200 on any $240–$260 listing.",
+        "<strong>Walk-away price:</strong> $270 all-in (today's haytilab open-box listing). Above that, just pay $299 to Moza direct and get a warranty."
+      ]
+    },
+    "r5": {
+      "stats": [
+        {"label": "Used Median", "value": "$320", "sub": "item only"},
+        {"label": "All-In Median", "value": "$345", "sub": "item + shipping"},
+        {"label": "Used Range", "value": "$285–$430", "sub": "item only"},
+        {"label": "Moza Retail Sale", "value": "$399", "sub": "new w/ warranty"},
+        {"label": "Hit Rate Under $330", "value": "35%", "sub": "last 90 days", "highlight": "warn"}
+      ],
+      "allInMedian": 345,
+      "allInMedianPct": 58,
+      "budgetPct": 55,
+      "budgetVerdict": "warn",
+      "budgetVerdictText": "⚠️ Your budget sits <strong>below</strong> the used-market median — tight but doable on the right listing.",
+      "msrpPct": 100,
+      "salePct": 67,
+      "distribution": {
+        "labels": ["$285-319", "$320-339", "$340-369", "$370-399", "$400+"],
+        "data": [3, 4, 3, 2, 4],
+        "colors": ["#00d4aa", "#f5a623", "#ff5c5c", "#ff5c5c", "#ff5c5c"]
+      },
+      "timeline": {
+        "used": [
+          {"x": "2026-02-15", "y": 443}, {"x": "2026-02-23", "y": 379}, {"x": "2026-02-24", "y": 402}, {"x": "2026-02-25", "y": 330},
+          {"x": "2026-03-07", "y": 325}, {"x": "2026-03-07", "y": 355}, {"x": "2026-03-19", "y": 324}, {"x": "2026-04-10", "y": 460},
+          {"x": "2026-04-20", "y": 345}, {"x": "2026-04-28", "y": 467}, {"x": "2026-05-11", "y": 339}, {"x": "2026-05-14", "y": 350}
+        ],
+        "openBox": [
+          {"x": "2026-03-22", "y": 317}
+        ],
+        "brandNew": [],
+        "budgetLine": {"y": 330, "label": "Your Budget", "from": "2026-02-15", "to": "2026-05-16"},
+        "extraLines": [
+          {"y": 399, "label": "Moza Sale (new)", "from": "2026-02-15", "to": "2026-05-16", "color": "#b794f6", "dash": [3, 3]}
+        ]
+      },
+      "biddingTargets": [
+        {"condition": "Used",      "fairBidItem": "$280–$320",           "fairBidAllIn": "$315–$345", "fairBidAllInClass": "close", "walkAway": "$330", "walkAwayClass": "warn", "hitRate": "~35%"},
+        {"condition": "Open Box",  "fairBidItem": "$280–$305",           "fairBidAllIn": "$310–$340", "fairBidAllInClass": "close", "walkAway": "$330", "walkAwayClass": "",     "hitRate": "~30%"},
+        {"condition": "Brand New", "fairBidItem": "n/a (use Moza direct)", "fairBidAllIn": "$399",        "fairBidAllInClass": "",      "walkAway": "$399", "walkAwayClass": "",     "hitRate": "—"}
+      ],
+      "strategyTitle": "For the R5 (Budget: $330)",
+      "strategy": [
+        "<strong>Bid the eaglengraver auction.</strong> Proxy bid <strong>$269</strong> and don't touch it. If it closes higher, move on.",
+        "<strong>If it doesn't go your way</strong>, set a saved search and wait. R5 closes under $330 all-in roughly 1-in-3 times. Be patient 2–4 weeks.",
+        "<strong>Reality check.</strong> Moza is selling new R5 bundles direct for $399 with warranty. Used should run $315–$345 all-in to be fair value. $370+ is a no.",
+        "<strong>Alternative path:</strong> Watch for \"Open Box\" R5 listings — they often hit $285–$315 + shipping ($317–$345 all-in)."
+      ]
+    }
+  }
+}

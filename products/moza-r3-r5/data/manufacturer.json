@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "r3": {
+      "msrp": 339,
+      "sale": 299,
+      "saleLabel": "Moza Sale (new)",
+      "msrpLabel": "MSRP (Original)"
+    },
+    "r5": {
+      "msrp": 599,
+      "sale": 399,
+      "saleLabel": "Moza Sale (new)",
+      "msrpLabel": "MSRP (Original)"
+    }
+  }
+}
