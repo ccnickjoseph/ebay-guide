@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moza R3 / R5 Bundle Buying Guide — eBay Market Snapshot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --border: #2a3340;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --accent: #00d4aa;
+    --accent-2: #4cc9f0;
+    --warn: #f5a623;
+    --bad: #ff5c5c;
+    --good: #00d4aa;
+    --purple: #b794f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  h2 { font-size: 24px; margin: 48px 0 20px; border-left: 3px solid var(--accent); padding-left: 14px; }
+  h3 { font-size: 17px; margin: 24px 0 12px; color: var(--text); }
+  h4 { font-size: 14px; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+  /* Hero verdict */
+  .verdict {
+    background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(76,201,240,0.04));
+    border: 1px solid rgba(0,212,170,0.3);
+    border-left: 4px solid var(--accent);
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+  }
+  .verdict-title { font-weight: 600; margin-bottom: 8px; font-size: 16px; color: var(--accent); }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .pill.good { background: rgba(0, 212, 170, 0.15); color: var(--good); }
+  .pill.warn { background: rgba(245, 166, 35, 0.15); color: var(--warn); }
+  .pill.bad { background: rgba(255, 92, 92, 0.15); color: var(--bad); }
+  .pill.neutral { background: rgba(139, 152, 165, 0.15); color: var(--muted); }
+  .pill.purple { background: rgba(183, 148, 246, 0.15); color: var(--purple); }
+
+  /* Cards & grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card-highlight {
+    background: linear-gradient(180deg, rgba(0,212,170,0.05), transparent);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 0 1px rgba(0,212,170,0.1), 0 8px 24px rgba(0,212,170,0.05);
+  }
+  .card-warn { border-color: var(--warn); }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .stat {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Value bars */
+  .value-bar-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 90px;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .value-bar-row:last-child { border-bottom: none; }
+  .value-bar-label { font-size: 13px; color: var(--text); }
+  .value-bar-track {
+    background: var(--panel-2);
+    border-radius: 6px;
+    height: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .value-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0e1116;
+  }
+  .value-bar-amount { text-align: right; font-weight: 600; font-size: 14px; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--panel-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--accent); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .price { font-weight: 600; }
+  .price.over { color: var(--bad); }
+  .price.under { color: var(--good); }
+  .price.close { color: var(--warn); }
+
+  /* Recommended listing CTA */
+  .listing-rec {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s;
+  }
+  .listing-rec:hover { border-color: var(--muted); }
+  .listing-rec.featured {
+    background: linear-gradient(180deg, rgba(0,212,170,0.06), rgba(0,212,170,0.01));
+    border-color: var(--accent);
+  }
+  .listing-rec.warn {
+    background: linear-gradient(180deg, rgba(245,166,35,0.04), transparent);
+    border-color: rgba(245,166,35,0.4);
+  }
+  .listing-rec.skip {
+    opacity: 0.55;
+    border-style: dashed;
+  }
+  .listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .listing-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .listing-title a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .listing-title a:hover { text-decoration: underline; }
+  .listing-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .listing-prices {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .listing-price-block {
+    background: var(--panel-2);
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .listing-price-block .pl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .listing-price-block .pv { font-size: 16px; font-weight: 600; margin-top: 2px; }
+  .cta-button {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--accent);
+    color: #0e1116;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    margin-top: 8px;
+  }
+  .cta-button:hover { background: #00b894; }
+  .cta-button.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .cta-button.warn {
+    background: var(--warn);
+    color: #0e1116;
+  }
+
+  /* Chart container */
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .chart-wrap { height: 280px; position: relative; }
+  .chart-wrap-tall { height: 360px; position: relative; }
+
+  /* Bid math callout */
+  .bid-math {
+    background: linear-gradient(135deg, rgba(76,201,240,0.06), rgba(183,148,246,0.04));
+    border: 1px solid rgba(76,201,240,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .bid-math h3 { margin-top: 0; color: var(--accent-2); }
+
+  /* Strategy */
+  .strategy {
+    background: linear-gradient(180deg, rgba(0,212,170,0.04), rgba(0,212,170,0.01));
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+  .strategy h3 { margin-top: 0; }
+  ul.clean { padding-left: 20px; margin: 8px 0; }
+  ul.clean li { margin-bottom: 8px; }
+
+  /* Definitions box */
+  .def-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  @media (max-width: 700px) { .def-box { grid-template-columns: 1fr; } }
+  .def {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .def-term { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+  .def-formula {
+    background: var(--panel-2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    color: var(--accent-2);
+    margin: 8px 0;
+  }
+
+  /* Sparkline / gauge */
+  .gauge {
+    background: var(--panel-2);
+    height: 12px;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .gauge-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--good), var(--accent-2));
+  }
+  .gauge-fill.warn { background: linear-gradient(90deg, var(--warn), var(--bad)); }
+
+  .small { font-size: 12px; color: var(--muted); }
+  .scroll-x { overflow-x: auto; }
+  .seller-warn { color: var(--bad); font-weight: 500; }
+  .seller-good { color: var(--good); font-weight: 500; }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Moza R3 / R5 Bundle — eBay Buying Guide</h1>
+    <div class="subtitle">Current listings, sold-price history, MSRP context, and bidding strategy.</div>
+    <div class="meta">Researched May 16, 2026 · US eBay only · Bundle = base + wheel + pedals</div>
+  </header>
+
+  <div class="verdict">
+    <div class="verdict-title">TL;DR — Your budgets are realistic, just patient.</div>
+    Sold data shows R3 bundles regularly close <strong>under $250 all-in</strong> and R5 bundles regularly close <strong>at or just under $330 all-in</strong>. The market is volatile week-to-week. <strong>One strong R5 auction live tonight</strong>; for R3, the right listing isn't on the board today — set saved searches and wait 2-7 days.
+  </div>
+
+  <!-- ==================== KEY TERMS ==================== -->
+  <h2>Key Terms — Fair Bid vs. Max Bid Cap</h2>
+  <p class="small">These two numbers answer different questions. Don't confuse them.</p>
+  <div class="def-box">
+    <div class="def">
+      <div class="def-term">Fair Bid (what it's worth)</div>
+      <p style="margin-top: 4px;">The all-in price that lines up with what comparable items actually sold for in the past 90 days. This is the market's verdict on value, not your budget.</p>
+      <div class="def-formula">Fair Bid = Median sold price (item + shipping) for same condition</div>
+      <div class="small">If you pay the fair bid, you got market rate. Below = good deal. Above = overpaid.</div>
+    </div>
+    <div class="def">
+      <div class="def-term">Max Bid Cap (what you can spend)</div>
+      <p style="margin-top: 4px;">The highest you can bid on the item alone (not including shipping) before your total cost exceeds your budget. Plug this into eBay's proxy bidder.</p>
+      <div class="def-formula">Max Bid Cap = Your budget − shipping cost</div>
+      <div class="small">If fair bid &gt; max cap, walk away. If fair bid &lt; max cap, bid up to max cap.</div>
+    </div>
+  </div>
+
+  <!-- ==================== PRICE LANDSCAPE ==================== -->
+  <h2>The Price Landscape</h2>
+  <p class="small">MSRP, current Moza sale, market sold-median, and your budget — for both bundles.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="margin-top: 0;">R3 Bundle</h3>
+      <div class="value-bar-row">
+        <div class="value-bar-label">MSRP (Original)</div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 100%; background: #4a5568;">100%</div></div>
+        <div class="value-bar-amount">$339</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label">Moza Sale (new)</div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 88%; background: var(--purple);">88%</div></div>
+        <div class="value-bar-amount">$299</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label">Market Median<br><span class="small">(used, all-in)</span></div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 71%; background: var(--accent-2);">71%</div></div>
+        <div class="value-bar-amount">$240</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label"><strong>Your Budget</strong></div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 74%; background: var(--accent);">74%</div></div>
+        <div class="value-bar-amount" style="color: var(--accent);">$250</div>
+      </div>
+      <div class="small" style="margin-top: 8px;">✅ Your budget sits <strong>above</strong> the used-market median — achievable.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top: 0;">R5 Bundle</h3>
+      <div class="value-bar-row">
+        <div class="value-bar-label">MSRP (Original)</div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 100%; background: #4a5568;">100%</div></div>
+        <div class="value-bar-amount">$599</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label">Moza Sale (new)</div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 67%; background: var(--purple);">67%</div></div>
+        <div class="value-bar-amount">$399</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label">Market Median<br><span class="small">(used, all-in)</span></div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 58%; background: var(--accent-2);">58%</div></div>
+        <div class="value-bar-amount">$345</div>
+      </div>
+      <div class="value-bar-row">
+        <div class="value-bar-label"><strong>Your Budget</strong></div>
+        <div class="value-bar-track"><div class="value-bar-fill" style="width: 55%; background: var(--warn);">55%</div></div>
+        <div class="value-bar-amount" style="color: var(--warn);">$330</div>
+      </div>
+      <div class="small" style="margin-top: 8px;">⚠️ Your budget sits <strong>below</strong> the used-market median — tight but doable on the right listing.</div>
+    </div>
+  </div>
+
+  <!-- ==================== R3 DEEP DIVE ==================== -->
+  <h2>R3 — Sold Price Analysis</h2>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Used Median</div><div class="stat-value">$220</div><div class="stat-sub">item only</div></div>
+    <div class="stat"><div class="stat-label">Used Range</div><div class="stat-value">$170–$315</div><div class="stat-sub">item only</div></div>
+    <div class="stat"><div class="stat-label">All-In Median</div><div class="stat-value">$240</div><div class="stat-sub">item + shipping</div></div>
+    <div class="stat"><div class="stat-label">Open Box Median</div><div class="stat-value">$220</div><div class="stat-sub">all-in</div></div>
+    <div class="stat"><div class="stat-label">Brand New Median</div><div class="stat-value">$260</div><div class="stat-sub">all-in</div></div>
+    <div class="stat" style="border-color: var(--accent);"><div class="stat-label" style="color: var(--accent);">Hit Rate Under $250</div><div class="stat-value" style="color: var(--accent);">55%</div><div class="stat-sub">last 90 days</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <h4>R3 Sold Price Distribution (All-In)</h4>
+      <div class="chart-wrap"><canvas id="r3Distribution"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>R3 Sold Prices — Timeline</h4>
+      <div class="chart-wrap"><canvas id="r3Timeline"></canvas></div>
+    </div>
+  </div>
+
+  <!-- R3 Active Listings -->
+  <h3 style="margin-top: 40px;">R3 — Active Listings Tonight</h3>
+
+  <div class="listing-rec warn">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title"><a href="https://www.ebay.com/itm/406931119170" target="_blank">R3 Racing Simulator 4PCS Wheel &amp; Pedals Bundle (Open Box) →</a></h3>
+        <div class="listing-meta">Open Box · Seller: <span class="seller-good">haytilab — 99.8% positive (647 feedback)</span> · Free shipping · Free returns</div>
+      </div>
+      <span class="pill warn">Stretch Buy</span>
+    </div>
+    <div class="listing-prices">
+      <div class="listing-price-block"><div class="pl">Item Price</div><div class="pv">$269.99</div></div>
+      <div class="listing-price-block"><div class="pl">Shipping</div><div class="pv">Free</div></div>
+      <div class="listing-price-block"><div class="pl">All-In</div><div class="pv" style="color: var(--warn);">$269.99</div></div>
+      <div class="listing-price-block"><div class="pl">Fair Bid</div><div class="pv">$220</div></div>
+      <div class="listing-price-block"><div class="pl">vs. Your Budget</div><div class="pv" style="color: var(--warn);">+$20</div></div>
+    </div>
+    <p style="margin: 8px 0;"><strong>Verdict:</strong> $20 over budget. It's a Buy It Now, so no bidding leverage. Pricing sits at "open box premium" — above market median ($220) but below brand-new ($260). Free returns lowers risk. Wait if you can; reasonable as a stretch buy if you're impatient.</p>
+    <a href="https://www.ebay.com/itm/406931119170" target="_blank" class="cta-button secondary">View on eBay →</a>
+  </div>
+
+  <div class="listing-rec warn">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title"><a href="https://www.ebay.com/itm/197812702312" target="_blank">R3 Direct Drive Sim Racing Bundle, Brand New →</a></h3>
+        <div class="listing-meta">Brand New · Seller: <span class="seller-good">best_buy — 98.7% positive (963.8K, 112 sold)</span> · Free shipping</div>
+      </div>
+      <span class="pill warn">Stretch Buy</span>
+    </div>
+    <div class="listing-prices">
+      <div class="listing-price-block"><div class="pl">Item Price</div><div class="pv">$279.99</div></div>
+      <div class="listing-price-block"><div class="pl">Shipping</div><div class="pv">Free</div></div>
+      <div class="listing-price-block"><div class="pl">All-In</div><div class="pv" style="color: var(--warn);">$279.99</div></div>
+      <div class="listing-price-block"><div class="pl">Fair Bid (new)</div><div class="pv">$260</div></div>
+      <div class="listing-price-block"><div class="pl">vs. Your Budget</div><div class="pv" style="color: var(--warn);">+$30</div></div>
+    </div>
+    <p style="margin: 8px 0;"><strong>Verdict:</strong> $30 over budget but it's the safest new option — Best Buy via eBay with warranty, 112 already sold. Note: Moza direct sells the same bundle for $299 with full warranty, so this is genuinely cheap for new. Skip only if patient.</p>
+    <a href="https://www.ebay.com/itm/197812702312" target="_blank" class="cta-button secondary">View on eBay →</a>
+  </div>
+
+  <div class="listing-rec skip">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title"><a href="https://www.ebay.com/itm/336581162174" target="_blank">R3 Wheel w/ Pedals, Used →</a></h3>
+        <div class="listing-meta">Used · Seller: <span class="seller-warn">ant_762932 — 0 feedback, joined Feb 2026</span> · Local pickup only (not your area)</div>
+      </div>
+      <span class="pill bad">Skip</span>
+    </div>
+    <div class="listing-prices">
+      <div class="listing-price-block"><div class="pl">Asking</div><div class="pv">$200 OBO</div></div>
+      <div class="listing-price-block"><div class="pl">Shipping</div><div class="pv">Pickup only</div></div>
+      <div class="listing-price-block"><div class="pl">All-In</div><div class="pv">N/A</div></div>
+    </div>
+    <p style="margin: 8px 0;"><strong>Verdict:</strong> New account, zero feedback, local pickup only. Too much risk even at the low price.</p>
+  </div>
+
+  <!-- ==================== R5 DEEP DIVE ==================== -->
+  <h2>R5 — Sold Price Analysis</h2>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Used Median</div><div class="stat-value">$320</div><div class="stat-sub">item only</div></div>
+    <div class="stat"><div class="stat-label">All-In Median</div><div class="stat-value">$345</div><div class="stat-sub">item + shipping</div></div>
+    <div class="stat"><div class="stat-label">Used Range</div><div class="stat-value">$285–$430</div><div class="stat-sub">item only</div></div>
+    <div class="stat"><div class="stat-label">Moza Retail Sale</div><div class="stat-value">$399</div><div class="stat-sub">new w/ warranty</div></div>
+    <div class="stat" style="border-color: var(--warn);"><div class="stat-label" style="color: var(--warn);">Hit Rate Under $330</div><div class="stat-value" style="color: var(--warn);">35%</div><div class="stat-sub">last 90 days</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <h4>R5 Sold Price Distribution (All-In)</h4>
+      <div class="chart-wrap"><canvas id="r5Distribution"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>R5 Sold Prices — Timeline</h4>
+      <div class="chart-wrap"><canvas id="r5Timeline"></canvas></div>
+    </div>
+  </div>
+
+  <!-- R5 Featured Listing -->
+  <h3 style="margin-top: 40px;">R5 — Featured Active Listing</h3>
+
+  <div class="listing-rec featured">
+    <div class="listing-header">
+      <div>
+        <h3 class="listing-title"><a href="https://www.ebay.com/itm/267667642148" target="_blank">MOZA R5 Direct Drive Bundle w/ Upgraded Brake Kit →</a></h3>
+        <div class="listing-meta">Auction · 19 bids · Ends Sun May 17, 10:46 AM CT (~21h left) · Seller: <span class="seller-good">eaglengraver — 100% positive (787 fb, since 1998)</span></div>
+      </div>
+      <span class="pill good">Best R5 Option</span>
+    </div>
+
+    <div class="listing-prices">
+      <div class="listing-price-block"><div class="pl">Current Bid</div><div class="pv">$242.50</div></div>
+      <div class="listing-price-block"><div class="pl">Shipping</div><div class="pv">$60.20</div></div>
+      <div class="listing-price-block"><div class="pl">Current All-In</div><div class="pv" style="color: var(--good);">$302.70</div></div>
+      <div class="listing-price-block"><div class="pl">Fair Bid (item)</div><div class="pv" style="color: var(--accent-2);">$285</div></div>
+      <div class="listing-price-block"><div class="pl">Max Bid Cap (item)</div><div class="pv" style="color: var(--warn);">$269.80</div></div>
+    </div>
+
+    <p>Bundle includes the R5 base (5.5 Nm), ES wheel, SR-P Lite pedals, <strong>plus the Performance Brake Kit upgrade</strong> (~$70 standalone value). Used condition. No returns. Shipping from Roanoke, TX.</p>
+
+    <a href="https://www.ebay.com/itm/267667642148" target="_blank" class="cta-button">Bid on eBay →</a>
+  </div>
+
+  <div class="bid-math">
+    <h3>💡 What to actually bid on this auction</h3>
+    <p style="margin-top: 8px;">Two numbers, two questions:</p>
+    <ul class="clean">
+      <li><strong>Fair Bid for the item alone = $285.</strong> The R5 used median all-in is $345; subtract the $60 shipping to get $285. Anything at or below $285 on the item means you're paying at-or-under market.</li>
+      <li><strong>Max Bid Cap = $269.80.</strong> Your $330 budget minus $60.20 shipping. This is the absolute ceiling you can bid before going over.</li>
+    </ul>
+    <p><strong>The conflict:</strong> Fair Bid ($285) is <em>higher</em> than Max Bid Cap ($269.80). Translation: at your $330 budget, you'd be paying ~$15 <em>below</em> market median if you win. That's the deal.</p>
+    <p><strong>Action:</strong> Set eBay's proxy bid to <strong>$269</strong> and walk away. If the auction closes above $269 + $60 shipping = $329, the market spoke and you wait for the next one. Don't manually re-bid — that's how people overpay.</p>
+  </div>
+
+  <h2>R3 Bidding Targets — By Condition</h2>
+  <div class="scroll-x">
+  <table>
+    <thead>
+      <tr>
+        <th>Condition</th>
+        <th>Fair Bid (Item)</th>
+        <th>Fair Bid (All-In)</th>
+        <th>Walk-Away (All-In)</th>
+        <th>% Hits Under Budget</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Used</td>
+        <td>$200–$215</td>
+        <td class="price under">$220–$240</td>
+        <td class="price close">$250</td>
+        <td>~65%</td>
+      </tr>
+      <tr>
+        <td>Open Box</td>
+        <td>$195–$220</td>
+        <td class="price under">$210–$240</td>
+        <td class="price close">$255</td>
+        <td>~50%</td>
+      </tr>
+      <tr>
+        <td>Brand New</td>
+        <td>$245–$260</td>
+        <td class="price close">$260–$280</td>
+        <td>$280</td>
+        <td>~25%</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>R5 Bidding Targets — By Condition</h2>
+  <div class="scroll-x">
+  <table>
+    <thead>
+      <tr>
+        <th>Condition</th>
+        <th>Fair Bid (Item)</th>
+        <th>Fair Bid (All-In)</th>
+        <th>Walk-Away (All-In)</th>
+        <th>% Hits Under Budget</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Used</td>
+        <td>$280–$320</td>
+        <td class="price close">$315–$345</td>
+        <td class="price warn">$330</td>
+        <td>~35%</td>
+      </tr>
+      <tr>
+        <td>Open Box</td>
+        <td>$280–$305</td>
+        <td class="price close">$310–$340</td>
+        <td>$330</td>
+        <td>~30%</td>
+      </tr>
+      <tr>
+        <td>Brand New</td>
+        <td>n/a (use Moza direct)</td>
+        <td>$399</td>
+        <td>$399</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- ==================== STRATEGY ==================== -->
+  <h2>Buying Strategy</h2>
+  <div class="strategy">
+    <h3>For the R3 (Budget: $250)</h3>
+    <ul class="clean">
+      <li><strong>Don't buy tonight.</strong> Nothing under $250 from a trustworthy seller is live right now.</li>
+      <li><strong>Set an eBay saved search</strong> with these filters: <em>moza r3 bundle, US only, Buy It Now + Auction, max $260, Used / Open Box</em>. Turn on email + push alerts.</li>
+      <li><strong>Hunt auctions.</strong> Sold data shows R3 auctions often close $200–$220 + shipping. Watch listings with 0–2 bids and 1–2 days left.</li>
+      <li><strong>Use Best Offer aggressively.</strong> Sellers in the sold history accepted offers $30–$60 below ask routinely. Offer $200 on any $240–$260 listing.</li>
+      <li><strong>Walk-away price:</strong> $270 all-in (today's haytilab open-box listing). Above that, just pay $299 to Moza direct and get a warranty.</li>
+    </ul>
+    <h3 style="margin-top: 24px;">For the R5 (Budget: $330)</h3>
+    <ul class="clean">
+      <li><strong>Bid the eaglengraver auction.</strong> Proxy bid <strong>$269</strong> and don't touch it. If it closes higher, move on.</li>
+      <li><strong>If it doesn't go your way</strong>, set a saved search and wait. R5 closes under $330 all-in roughly 1-in-3 times. Be patient 2–4 weeks.</li>
+      <li><strong>Reality check.</strong> Moza is selling new R5 bundles direct for $399 with warranty. Used should run $315–$345 all-in to be fair value. $370+ is a no.</li>
+      <li><strong>Alternative path:</strong> Watch for "Open Box" R5 listings — they often hit $285–$315 + shipping ($317–$345 all-in).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== RED FLAGS ==================== -->
+  <h2>Red Flags Checklist</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4 style="margin-top: 0;">Seller Red Flags</h4>
+      <ul class="clean">
+        <li>Account &lt; 12 months old with under 25 feedback</li>
+        <li>0% positive feedback with (0) or (1) count</li>
+        <li>No returns + low feedback combo</li>
+        <li>Item description shorter than 2 sentences</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top: 0;">Listing Red Flags</h4>
+      <ul class="clean">
+        <li>Shipping over $50 on a $200–$300 item</li>
+        <li>"Parts only" / "Untested" / "Missing cables"</li>
+        <li>Local pickup only (unless you're regional)</li>
+        <li>No photos or stock photos only</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== LINKS ==================== -->
+  <h2>Useful Search Links</h2>
+  <div class="card">
+    <ul class="clean" style="margin: 0;">
+      <li><a href="https://www.ebay.com/sch/i.html?_nkw=moza+r3+bundle&_sacat=0&LH_BIN=1&LH_ItemCondition=3000&_udhi=260&LH_PrefLoc=1&_sop=15" target="_blank">R3 bundles, used, under $260, sorted by price + shipping</a></li>
+      <li><a href="https://www.ebay.com/sch/i.html?_nkw=moza+r3+bundle&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1&_sop=13" target="_blank">R3 bundles, sold listings (last 90 days)</a></li>
+      <li><a href="https://www.ebay.com/sch/i.html?_nkw=moza+r5+bundle&_sacat=0&LH_PrefLoc=1&_sop=15" target="_blank">R5 bundles, all active listings, sorted by price + shipping</a></li>
+      <li><a href="https://www.ebay.com/sch/i.html?_nkw=moza+r5+bundle&LH_Sold=1&LH_Complete=1&LH_PrefLoc=1&_sop=13" target="_blank">R5 bundles, sold listings (last 90 days)</a></li>
+      <li><a href="https://mozaracing.com/products/r3-racing-bundle-pc" target="_blank">Moza R3 official — $299 new</a></li>
+      <li><a href="https://us.mozaracing.com/products/r5-racing-bundle" target="_blank">Moza R5 official — $399 sale ($599 MSRP)</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    Snapshot taken May 16, 2026. eBay inventory shifts daily — re-run the saved searches above before pulling the trigger. Sold-price data is what real buyers paid; that's the only price worth comparing against.
+  </footer>
+</div>
+
+<script>
+  Chart.defaults.color = '#8b98a5';
+  Chart.defaults.borderColor = '#2a3340';
+  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+
+  // ===== R3 Distribution =====
+  const r3DistCtx = document.getElementById('r3Distribution').getContext('2d');
+  new Chart(r3DistCtx, {
+    type: 'bar',
+    data: {
+      labels: ['$170-199', '$200-219', '$220-239', '$240-259', '$260-279', '$280+'],
+      datasets: [{
+        label: 'Sold count',
+        data: [4, 6, 7, 5, 4, 5],
+        backgroundColor: ['#00d4aa', '#00d4aa', '#00d4aa', '#00d4aa', '#f5a623', '#ff5c5c'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1c232c', borderColor: '#2a3340', borderWidth: 1 }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#8b98a5' } },
+        y: { beginAtZero: true, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5', stepSize: 2 } }
+      }
+    }
+  });
+
+  // ===== R3 Timeline =====
+  const r3TimelineCtx = document.getElementById('r3Timeline').getContext('2d');
+  new Chart(r3TimelineCtx, {
+    type: 'scatter',
+    data: {
+      datasets: [
+        {
+          label: 'Used',
+          data: [
+            {x: '2026-02-18', y: 225}, {x: '2026-02-19', y: 215}, {x: '2026-02-19', y: 207}, {x: '2026-02-19', y: 211}, {x: '2026-02-21', y: 220}, {x: '2026-02-21', y: 239},
+            {x: '2026-02-26', y: 280}, {x: '2026-03-06', y: 230}, {x: '2026-03-30', y: 207},
+            {x: '2026-04-04', y: 260}, {x: '2026-04-06', y: 240}, {x: '2026-04-16', y: 267}, {x: '2026-04-24', y: 230},
+            {x: '2026-05-03', y: 254}, {x: '2026-05-06', y: 229}, {x: '2026-05-15', y: 254}
+          ],
+          backgroundColor: '#00d4aa', pointRadius: 6
+        },
+        {
+          label: 'Open Box',
+          data: [
+            {x: '2026-02-22', y: 224}, {x: '2026-03-02', y: 255}, {x: '2026-03-23', y: 210},
+            {x: '2026-04-02', y: 203}, {x: '2026-04-05', y: 260}, {x: '2026-04-24', y: 220}, {x: '2026-04-25', y: 263}
+          ],
+          backgroundColor: '#4cc9f0', pointRadius: 6
+        },
+        {
+          label: 'Brand New',
+          data: [
+            {x: '2026-04-27', y: 250}, {x: '2026-05-03', y: 290}, {x: '2026-05-12', y: 250}, {x: '2026-05-15', y: 280}, {x: '2026-05-15', y: 284}
+          ],
+          backgroundColor: '#b794f6', pointRadius: 6
+        },
+        {
+          label: 'Your Budget',
+          type: 'line',
+          data: [{x: '2026-02-15', y: 250}, {x: '2026-05-16', y: 250}],
+          borderColor: '#f5a623', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#e6edf3', font: {size: 11} } },
+        tooltip: { backgroundColor: '#1c232c', callbacks: { label: (c) => `${c.dataset.label}: $${c.parsed.y}` } }
+      },
+      scales: {
+        x: { type: 'time', time: { unit: 'month' }, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5' } },
+        y: { beginAtZero: false, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5', callback: (v) => '$' + v } }
+      }
+    }
+  });
+
+  // ===== R5 Distribution =====
+  const r5DistCtx = document.getElementById('r5Distribution').getContext('2d');
+  new Chart(r5DistCtx, {
+    type: 'bar',
+    data: {
+      labels: ['$285-319', '$320-339', '$340-369', '$370-399', '$400+'],
+      datasets: [{
+        label: 'Sold count',
+        data: [3, 4, 3, 2, 4],
+        backgroundColor: ['#00d4aa', '#f5a623', '#ff5c5c', '#ff5c5c', '#ff5c5c'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1c232c' }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#8b98a5' } },
+        y: { beginAtZero: true, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5', stepSize: 1 } }
+      }
+    }
+  });
+
+  // ===== R5 Timeline =====
+  const r5TimelineCtx = document.getElementById('r5Timeline').getContext('2d');
+  new Chart(r5TimelineCtx, {
+    type: 'scatter',
+    data: {
+      datasets: [
+        {
+          label: 'Used',
+          data: [
+            {x: '2026-02-15', y: 443}, {x: '2026-02-23', y: 379}, {x: '2026-02-24', y: 402}, {x: '2026-02-25', y: 330},
+            {x: '2026-03-07', y: 325}, {x: '2026-03-07', y: 355}, {x: '2026-03-19', y: 324}, {x: '2026-04-10', y: 460},
+            {x: '2026-04-20', y: 345}, {x: '2026-04-28', y: 467}, {x: '2026-05-11', y: 339}, {x: '2026-05-14', y: 350}
+          ],
+          backgroundColor: '#00d4aa', pointRadius: 6
+        },
+        {
+          label: 'Open Box',
+          data: [{x: '2026-03-22', y: 317}],
+          backgroundColor: '#4cc9f0', pointRadius: 6
+        },
+        {
+          label: 'Your Budget',
+          type: 'line',
+          data: [{x: '2026-02-15', y: 330}, {x: '2026-05-16', y: 330}],
+          borderColor: '#f5a623', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 2
+        },
+        {
+          label: 'Moza Sale (new)',
+          type: 'line',
+          data: [{x: '2026-02-15', y: 399}, {x: '2026-05-16', y: 399}],
+          borderColor: '#b794f6', borderDash: [3,3], pointRadius: 0, fill: false, borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: '#e6edf3', font: {size: 11} } },
+        tooltip: { backgroundColor: '#1c232c', callbacks: { label: (c) => `${c.dataset.label}: $${c.parsed.y}` } }
+      },
+      scales: {
+        x: { type: 'time', time: { unit: 'month' }, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5' } },
+        y: { beginAtZero: false, grid: { color: '#2a3340' }, ticks: { color: '#8b98a5', callback: (v) => '$' + v } }
+      }
+    }
+  });
+</script>
+</body>
+</html>

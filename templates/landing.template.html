@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eBay Buying Guides</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --border: #2a3340;
+    --text: #e6edf3;
+    --muted: #8b98a5;
+    --accent: #00d4aa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+  h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  h2 { font-size: 20px; margin: 36px 0 16px; border-left: 3px solid var(--accent); padding-left: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-title { font-size: 16px; font-weight: 600; margin: 0 0 8px; color: var(--accent); }
+  .card-meta { font-size: 12px; color: var(--muted); }
+  .card-headline { font-size: 13px; margin-top: 10px; color: var(--text); }
+  .empty { color: var(--muted); font-style: italic; font-size: 13px; }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>eBay Buying Guides</h1>
+    <div class="subtitle">Sold-price-anchored research for the products I'm shopping for.</div>
+  </header>
+
+{%- for group, items in groups.items() %}
+  <h2>{{ group }}</h2>
+  <div class="grid">
+{%- for entry in items %}
+    <a class="card" href="products/{{ entry.slug }}/">
+      <h3 class="card-title">{{ entry.displayName }}</h3>
+      <div class="card-meta">Last refresh: {{ entry.lastRefresh or 'never' }}</div>
+{%- if entry.headline %}
+      <div class="card-headline">{{ entry.headline }}</div>
+{%- else %}
+      <div class="card-headline empty">no data yet</div>
+{%- endif %}
+    </a>
+{%- endfor %}
+  </div>
+{%- endfor %}
+
+  <footer>
+    Generated {{ generatedAt }}. Each guide is refreshed on demand via the <code>refresh-product</code> Claude Code skill.
+  </footer>
+</div>
+</body>
+</html>
